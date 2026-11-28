@@ -1,29 +1,45 @@
+# Defines the name of the workflow displayed in the GitHub Actions tab
 name: Retrain Traffic Model
 
+# Specifies the events that trigger this workflow
 on:
   schedule:
+    # Runs automatically at 05:00 UTC every 2 days
     - cron: '0 5 */2 * *'
-  workflow_dispatch: 
+  # Allows you to manually trigger this workflow from the GitHub Actions UI
+  workflow_dispatch:
 
+# Defines the jobs that will run when triggered
 jobs:
   retrain:
+    # Uses the latest Ubuntu virtual machine runner provided by GitHub
     runs-on: ubuntu-latest
+
+    # Sequential list of tasks to execute inside the runner
     steps:
+      # Downloads your repository code onto the runner
       - name: Checkout repo
         uses: actions/checkout@v4
 
+      # Installs the specified version of Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
+      # Installs required Python libraries for data processing, modeling, and AWS
       - name: Install dependencies
         run: pip install pandas numpy xgboost boto3
 
+      # Executes the model retraining script with AWS credentials and configuration
       - name: Run retraining
         env:
+          # Pulls sensitive credentials securely from your repository's encrypted secrets
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          # Sets the AWS region for S3, SNS, or other AWS services used in the script
           AWS_DEFAULT_REGION: us-east-1
+          # Topic ARN used to send notifications (e.g., training completion or alerts)
           SNS_TOPIC_ARN: ${{ secrets.SNS_TOPIC_ARN }}
         run: python retrain.py
+
