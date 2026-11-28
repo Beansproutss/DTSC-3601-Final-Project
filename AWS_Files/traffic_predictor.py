@@ -1,4 +1,5 @@
-#Importing necessary libraries
+# This file exists to cleanly define the functions that our Lambda function will need to call when making predictions. 
+# Importing necessary libraries
 import pandas as pd
 import boto3
 import io
@@ -106,11 +107,12 @@ def predict_custom_traffic(model, location_id, timestamp_str):
     
     if speed_index >= 0.8:
         traffic_level = "Low Traffic"
-    elif speed_index >= 0.5:
+    elif speed_index >= 0.6:
         traffic_level = "Medium Traffic"
     else:
         traffic_level = "High Traffic"
-        
+
+    # Print summary of predicted traffic for testing
     print(f"\n--- Traffic Prediction Results ---")
     print(f"Location ID: {location_id}")
     print(f"Timestamp: {timestamp_str}")
