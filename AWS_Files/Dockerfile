@@ -1,3 +1,5 @@
+# Dockerfile for AWS serverless pipeline, used to create an ECR image for our Lambda function.
+
 FROM public.ecr.aws/lambda/python:3.14
 
 COPY requirements.txt ${LAMBDA_TASK_ROOT}/
