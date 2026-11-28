@@ -107,7 +107,7 @@ def predict_custom_traffic(model, location_id, timestamp_str):
     
     if speed_index >= 0.8:
         traffic_level = "Low Traffic"
-    elif speed_index >= 0.6:
+    elif speed_index >= 0.5:
         traffic_level = "Medium Traffic"
     else:
         traffic_level = "High Traffic"
