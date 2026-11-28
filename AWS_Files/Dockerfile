@@ -1,4 +1,4 @@
-# Dockerfile for AWS serverless pipeline, used to create an ECR image for our Lambda function.
+# Dockerfile for AWS pipeline, used to build an ECR image that creates our Lambda function which handles calling our model.
 
 FROM public.ecr.aws/lambda/python:3.14
 
