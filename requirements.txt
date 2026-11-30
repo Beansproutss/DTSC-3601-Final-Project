@@ -1,4 +1,6 @@
-﻿xgboost
+We recommend the following libraries as they will be necessary to accurately predict traffic patterns at certain parts of the day. Python 3.10+ is required in order to run this code. The libraries and the versions used in this project are listed below. The other standard libaries do not have a recommended version as they are built into Python.
+
+xgboost
 numpy
 scikit-learn
 pandas
