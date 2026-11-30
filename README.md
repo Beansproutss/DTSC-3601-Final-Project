@@ -92,7 +92,11 @@ Interested in contributing? Email one of the creators to get started!
 
 ## Questions
 For any questions or suggestions, please contact one of the following creators.
+
 ibrought@charlotte.edu - Isabella Broughton
+
 cbrow407@charlotte.edu - Caleb Brown
+
 npate231@charlotte.edu - Nirali Patel
+
 atran50@charlotte.edu - Addy Tran
